@@ -2302,12 +2302,19 @@ textarea{
  
 }
 
-/* Form on the left, a friendly photo on the right (stacks on small screens) */
+/* Form with a photo of me standing behind it, on the right.
+   --photo-width    how big the photo is
+   --photo-visible  how much of the photo shows from the top (0.7 = the top 70%, lower hides more of the body)
+   --photo-center   where the middle of the person sits, measured from the left of the form
+   --photo-top      move the photo up or down */
 .contact-layout{
 
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,420px);
-    gap:clamp(32px,6vw,72px);
+    --photo-width:440px;
+    --photo-visible:.7;
+    --photo-center:min(calc(min(100%,720px) + 40px),calc(100% + var(--page-padding) - var(--photo-width) * .3));
+    --photo-top:0px;
+
+    position:relative;
 
     margin-top:48px;
 
@@ -2315,59 +2322,75 @@ textarea{
 
 .contact-layout form{
 
-    max-width:none;
+    position:relative;
+    z-index:1;
+
+    max-width:720px;
     margin-top:0;
 
 }
 
-/* The photo stretches to the height of the form. --contact-photo-focus decides which part of the photo stays in view. */
+/* Soft violet glow behind the person */
+.contact-layout::before{
+
+    content:"";
+
+    position:absolute;
+    top:var(--photo-top);
+    left:calc(var(--photo-center) - var(--photo-width) * .75);
+
+    width:calc(var(--photo-width) * 1.5);
+    height:calc(var(--photo-width) * 1.2);
+
+    background:radial-gradient(closest-side,rgba(139,92,246,.24),transparent);
+
+    pointer-events:none;
+
+}
+
+/* The photo is cut off just under the folded arms and fades out, so no legs show. It never blocks clicks on the form. */
 .contact-photo{
 
-    --contact-photo-focus:50% 15%;
+    position:absolute;
+    top:var(--photo-top);
+    left:calc(var(--photo-center) - var(--photo-width) / 2);
+    z-index:0;
 
-    position:relative;
-
-    min-height:420px;
+    width:var(--photo-width);
+    height:calc(var(--photo-width) * 1.5 * var(--photo-visible));
 
     overflow:hidden;
+    pointer-events:none;
+
+    -webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);
+    mask-image:linear-gradient(to bottom,#000 88%,transparent);
 
 }
 
 .contact-photo-image{
 
-    position:absolute;
-    inset:0;
-
+    display:block;
     width:100%;
-    height:100%;
-
-    object-fit:cover;
-    object-position:var(--contact-photo-focus);
+    height:auto;
 
 }
 
-/* Placeholder initials, shown only while the photo file is missing */
-.contact-photo.is-empty .contact-photo-image{
+/* Frosted glass, so the form stays easy to read with the photo showing through behind it */
+:where(.contact-layout) .option-chip,
+:where(.contact-layout) input,
+:where(.contact-layout) textarea{
 
-    display:none;
-
-}
-
-.contact-photo.is-empty::before{
-
-    content:"SS";
-
-    position:absolute;
-    inset:0;
-
-    display:grid;
-    place-items:center;
-
-    font:800 4rem Syne,sans-serif;
-    color:var(--color-border);
+    background:rgba(11,7,20,.6);
+    backdrop-filter:blur(8px);
 
 }
- 
+
+/* Stops the transparent edges of the photo from ever causing sideways scrolling */
+#contact{
+
+    overflow-x:clip;
+
+} 
 /* ==========================================
    Footer
 ========================================== */
@@ -2533,20 +2556,9 @@ footer a:hover{
 
     }
 
-    .contact-layout{
+        .contact-layout{
 
-        grid-template-columns:1fr;
-
-    }
-
-    /* On small screens the photo comes first, a friendly face before the form */
-    .contact-photo{
-
-        order:-1;
-
-        min-height:0;
-        aspect-ratio:1 / 1;
-        max-width:380px;
+        --photo-width:min(360px,78vw);
 
     }
 
@@ -2739,6 +2751,28 @@ footer a:hover{
  
     }
  
+}
+
+/* Phones: a smaller photo, lowered so the face sits in the free space to the right of the chips */
+@media (max-width: 600px){
+
+    .contact-layout{
+
+        --photo-width:min(300px,78vw);
+        --photo-top:170px;
+
+    }
+
+}
+
+@media (max-width: 340px){
+
+    .contact-layout{
+
+        --photo-top:240px;
+
+    }
+
 }
  
 /* ==========================================
