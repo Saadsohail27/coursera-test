@@ -1,0 +1,1631 @@
+/* ==========================================
+   About Page Styles
+   Loaded on about.html after styles.css.
+   Every class in this file starts with "about-".
+========================================== */
+
+/* ==========================================
+   About Page Basics
+========================================== */
+
+@property --about-angle{
+
+    syntax:"<angle>";
+    inherits:false;
+    initial-value:0deg;
+
+}
+
+section[id]{
+
+    scroll-margin-top:40px;
+
+}
+
+.about-progress{
+
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:60;
+
+    height:3px;
+
+    background:linear-gradient(90deg,var(--color-violet),var(--color-lime));
+
+    transform-origin:left;
+    transform:scaleX(var(--page-progress,0));
+
+    pointer-events:none;
+
+}
+
+/* The page you are on is highlighted in the navigation */
+.nav-menu a[aria-current="page"]{
+
+    position:relative;
+
+    color:var(--color-text);
+
+}
+
+.nav-menu a[aria-current="page"]::after{
+
+    content:"";
+
+    position:absolute;
+    left:50%;
+    bottom:-9px;
+
+    width:5px;
+    height:5px;
+    margin-left:-2.5px;
+
+    border-radius:50%;
+    background:var(--color-lime);
+
+}
+
+/* ==========================================
+   Scroll Reveal
+========================================== */
+
+/* Anything with about-reveal fades up when it scrolls into view (JS adds is-waiting, then is-visible) */
+.about-reveal{
+
+    transition:
+        opacity .9s var(--ease-smooth) calc(var(--about-order,0) * .1s),
+        transform .9s var(--ease-smooth) calc(var(--about-order,0) * .1s);
+
+}
+
+.about-reveal.is-waiting:not(.is-visible){
+
+    opacity:0;
+
+    transform:translateY(32px);
+
+}
+
+/* ==========================================
+   Hero
+========================================== */
+
+.about-hero{
+
+    position:relative;
+
+    min-height:100svh;
+
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:clamp(24px,5vw,80px);
+
+    padding:120px max(var(--page-padding),calc((100% - 1200px) / 2)) 80px;
+
+    overflow:hidden;
+
+}
+
+/* Soft violet glow in the corner */
+.about-hero::before{
+
+    content:"";
+
+    position:absolute;
+    top:-10%;
+    right:-10%;
+
+    width:60%;
+    height:80%;
+
+    background:radial-gradient(closest-side,rgba(139,92,246,.2),transparent);
+    pointer-events:none;
+
+}
+
+.about-hero-content{
+
+    position:relative;
+    z-index:1;
+
+}
+
+.about-hero-label{
+
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+
+    padding:6px 14px;
+
+    border:1px solid var(--color-border);
+    border-radius:99px;
+
+    color:var(--color-text-muted);
+    font-size:.85rem;
+    font-weight:600;
+
+    opacity:0;
+
+    animation:about-fade-up .8s var(--ease-smooth) .1s forwards;
+
+}
+
+.about-hero-label::before{
+
+    content:"";
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+    background:var(--color-lime);
+
+    animation:about-pulse 2s ease-out infinite;
+
+}
+
+@keyframes about-pulse{
+
+    from{
+
+        box-shadow:0 0 0 0 rgba(200,255,61,.5);
+
+    }
+
+    to{
+
+        box-shadow:0 0 0 10px rgba(200,255,61,0);
+
+    }
+
+}
+
+.about-hero-title{
+
+    margin-top:22px;
+
+    font-size:clamp(2rem,4.2vw,3.6rem);
+    font-weight:700;
+    line-height:1.06;
+
+}
+
+/* Mask wrapper: each line of the headline slides up out of it */
+.about-line{
+
+    display:block;
+    overflow:hidden;
+
+    padding-bottom:.14em;
+    margin-bottom:-.14em;
+
+}
+
+.about-line > span{
+
+    display:inline-block;
+
+    transform:translateY(110%);
+    animation:about-line-rise 1s var(--ease-smooth) forwards;
+    animation-delay:calc(.3s + var(--line-order,0) * .12s);
+
+}
+
+@keyframes about-line-rise{
+
+    to{
+
+        transform:none;
+
+    }
+
+}
+
+@keyframes about-fade-up{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(18px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}
+
+@keyframes about-fade-in{
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.about-hero-text{
+
+    max-width:50ch;
+    margin-top:24px;
+
+    color:var(--color-text-muted);
+    font-size:1.1rem;
+
+    opacity:0;
+
+    animation:about-fade-up .9s var(--ease-smooth) 1s forwards;
+
+}
+
+.about-hero-facts{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+
+    margin:28px 0 0;
+    padding:0;
+
+    list-style:none;
+    opacity:0;
+
+    animation:about-fade-up .9s var(--ease-smooth) 1.15s forwards;
+
+}
+
+.about-hero-fact{
+
+    padding:8px 16px;
+
+    border:1px solid var(--color-border);
+    border-radius:8px;
+    background:rgba(255,255,255,.03);
+
+    font-size:.9rem;
+
+}
+
+.about-hero-buttons{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+
+    margin-top:32px;
+
+    opacity:0;
+
+    animation:about-fade-up .9s var(--ease-smooth) 1.3s forwards;
+
+}
+
+/* Photo with a slowly turning gradient ring and floating skill chips. --about-photo-focus decides which part of the photo stays in view. */
+.about-hero-visual{
+
+    position:relative;
+    justify-self:center;
+
+    width:min(100%,460px);
+    aspect-ratio:4 / 5;
+
+}
+
+.about-hero-ring{
+
+    position:absolute;
+    inset:-3px;
+
+    border-radius:43px 11px 43px 11px;
+    background:conic-gradient(from var(--about-angle),var(--color-violet),var(--color-lime),var(--color-gold),var(--color-violet));
+    opacity:0;
+
+    animation:
+        about-ring-spin 8s linear infinite,
+        about-fade-in 1s ease .4s forwards;
+
+}
+
+@keyframes about-ring-spin{
+
+    to{
+
+        --about-angle:360deg;
+
+    }
+
+}
+
+.about-hero-photo{
+
+    position:absolute;
+    inset:0;
+
+    border-radius:40px 8px 40px 8px;
+    background:linear-gradient(160deg,#2a1a52,var(--color-background-alt));
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:translateY(24px);
+    animation:about-fade-up 1s var(--ease-smooth) .5s forwards;
+
+}
+
+.about-hero-photo img{
+
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+    object-position:var(--about-photo-focus,50% 20%);
+
+}
+
+/* Placeholder initials, shown only while the photo file is missing */
+.about-hero-photo.is-empty img{
+
+    display:none;
+
+}
+
+.about-hero-photo.is-empty::before{
+
+    content:"SS";
+
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+
+    color:var(--color-border);
+    font:800 4rem Syne,sans-serif;
+
+}
+
+.about-orbit-chip{
+
+    position:absolute;
+    top:var(--orbit-top);
+    left:var(--orbit-left,auto);
+    right:var(--orbit-right,auto);
+    z-index:2;
+
+    padding:8px 14px;
+
+    border:1px solid var(--color-border);
+    border-radius:99px;
+    background:rgba(20,13,36,.85);
+    backdrop-filter:blur(10px);
+
+    font:700 .85rem Syne,sans-serif;
+
+    opacity:0;
+
+    animation:
+        about-fade-up .8s var(--ease-smooth) calc(1.2s + var(--orbit-delay,0s)) forwards,
+        about-float 6s ease-in-out calc(2.2s + var(--orbit-delay,0s)) infinite;
+
+}
+
+@keyframes about-float{
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+}
+
+/* ==========================================
+   Numbers
+========================================== */
+
+.about-stats{
+
+    padding-block:clamp(48px,7vw,90px);
+
+    border-block:1px solid var(--color-border);
+
+}
+
+.about-stats-grid{
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:clamp(16px,4vw,48px);
+
+    text-align:center;
+
+}
+
+.about-stat{
+
+    display:grid;
+    gap:6px;
+
+}
+
+.about-stat-number{
+
+    color:var(--color-text);
+    font:800 clamp(2.4rem,6vw,4.6rem)/1 Syne,sans-serif;
+    letter-spacing:-.03em;
+
+}
+
+.about-stat-label{
+
+    color:var(--color-text-muted);
+    font-size:.95rem;
+
+}
+
+@supports (background-clip:text) or (-webkit-background-clip:text){
+
+    .about-stat-number{
+
+        background:linear-gradient(135deg,var(--color-text),var(--color-violet-light));
+        -webkit-background-clip:text;
+        background-clip:text;
+
+        -webkit-text-fill-color:transparent;
+        color:transparent;
+
+    }
+
+}
+
+/* ==========================================
+   Story
+========================================== */
+
+.about-timeline{
+
+    --about-timeline-progress:0;
+
+    position:relative;
+
+    margin:64px 0 0;
+    padding:0;
+
+    list-style:none;
+
+}
+
+.about-timeline::before,
+.about-timeline::after{
+
+    content:"";
+
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:20px;
+
+    width:2px;
+
+}
+
+.about-timeline::before{
+
+    background:var(--color-border);
+
+}
+
+/* The coloured line that fills as you scroll */
+.about-timeline::after{
+
+    background:linear-gradient(var(--color-violet),var(--color-lime));
+
+    transform-origin:top;
+    transform:scaleY(var(--about-timeline-progress));
+
+}
+
+.about-timeline-item{
+
+    position:relative;
+
+    padding:0 0 clamp(32px,5vw,56px) 64px;
+
+}
+
+.about-timeline-item:last-child{
+
+    padding-bottom:0;
+
+}
+
+.about-timeline-marker{
+
+    position:absolute;
+    top:6px;
+    left:11px;
+
+    width:20px;
+    height:20px;
+
+    border:2px solid var(--color-border);
+    border-radius:50%;
+    background:var(--color-background);
+
+    transition:
+        background .5s var(--ease-smooth),
+        border-color .5s var(--ease-smooth),
+        box-shadow .5s var(--ease-smooth);
+
+}
+
+.about-timeline-item.is-reached .about-timeline-marker{
+
+    border-color:var(--color-lime);
+    background:var(--color-lime);
+    box-shadow:0 0 0 7px rgba(200,255,61,.14);
+
+}
+
+.about-timeline-card{
+
+    padding:clamp(22px,3vw,32px);
+
+    border:1px solid var(--color-border);
+    border-radius:24px 6px 24px 6px;
+    background:rgba(255,255,255,.03);
+
+}
+
+.about-timeline-step{
+
+    display:inline-block;
+
+    margin-bottom:10px;
+
+    color:var(--color-lime);
+    font-size:.85rem;
+    font-weight:600;
+
+}
+
+.about-timeline-card p{
+
+    color:var(--color-text-muted);
+
+}
+
+/* ==========================================
+   How We Work
+========================================== */
+
+.about-process-layout{
+
+    display:grid;
+    grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+    gap:clamp(24px,5vw,72px);
+    align-items:start;
+
+    margin-top:56px;
+
+}
+
+.about-process-tabs{
+
+    --active-step:0;
+
+    position:relative;
+    display:grid;
+    gap:8px;
+
+}
+
+.about-process-tabs::before,
+.about-process-tabs::after{
+
+    content:"";
+
+    position:absolute;
+    top:14px;
+    bottom:14px;
+    left:6px;
+
+    width:2px;
+
+}
+
+.about-process-tabs::before{
+
+    background:var(--color-border);
+
+}
+
+/* The coloured line grows to the step you are on */
+.about-process-tabs::after{
+
+    background:linear-gradient(var(--color-violet),var(--color-lime));
+
+    transform-origin:top;
+    transform:scaleY(calc((var(--active-step) + 1) / 4));
+    transition:transform .6s var(--ease-smooth);
+
+}
+
+.about-process-tab{
+
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:18px 20px 18px 28px;
+
+    border:1px solid transparent;
+    border-radius:16px;
+    background:none;
+
+    color:var(--color-text-muted);
+    font:inherit;
+    text-align:left;
+
+    cursor:pointer;
+
+    transition:
+        background .4s var(--ease-smooth),
+        color .4s,
+        border-color .4s;
+
+}
+
+.about-process-tab:hover{
+
+    color:var(--color-text);
+
+}
+
+.about-process-tab.is-active{
+
+    border-color:var(--color-border);
+    background:rgba(255,255,255,.04);
+
+    color:var(--color-text);
+
+}
+
+.about-process-tab-number{
+
+    color:var(--color-border);
+    font:800 1.4rem Syne,sans-serif;
+
+    transition:color .4s;
+
+}
+
+.about-process-tab.is-active .about-process-tab-number{
+
+    color:var(--color-violet);
+
+}
+
+.about-process-tab-title{
+
+    font:700 1.05rem Syne,sans-serif;
+
+}
+
+/* All four panels sit in the same spot, only the active one is visible */
+.about-process-panels{
+
+    position:relative;
+    display:grid;
+
+}
+
+.about-process-panel{
+
+    grid-area:1 / 1;
+    position:relative;
+
+    padding:clamp(24px,4vw,44px);
+
+    border:1px solid var(--color-border);
+    border-radius:32px 6px 32px 6px;
+    background:linear-gradient(160deg,rgba(139,92,246,.1),rgba(255,255,255,.02));
+
+    overflow:hidden;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(16px);
+    transition:
+        opacity .5s var(--ease-smooth),
+        transform .6s var(--ease-smooth),
+        visibility 0s linear .5s;
+
+}
+
+.about-process-panel.is-active{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:none;
+    transition-delay:0s;
+
+}
+
+/* Big faint step number in the corner */
+.about-process-panel::before{
+
+    content:attr(data-step);
+
+    position:absolute;
+    top:-6px;
+    right:22px;
+
+    color:rgba(139,92,246,.14);
+    font:800 8rem/1 Syne,sans-serif;
+
+    pointer-events:none;
+
+}
+
+.about-process-panel-title{
+
+    position:relative;
+
+    margin-bottom:22px;
+
+    font-size:clamp(1.5rem,2.6vw,2.2rem);
+
+}
+
+.about-process-columns{
+
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+    gap:24px;
+
+}
+
+.about-process-columns h4{
+
+    margin-bottom:6px;
+
+    color:var(--color-lime);
+    font:600 .85rem Inter,sans-serif;
+
+}
+
+.about-process-columns p{
+
+    color:var(--color-text-muted);
+
+}
+
+.about-process-panel.is-active .about-process-columns > div{
+
+    animation:about-fade-up .6s var(--ease-smooth) both;
+
+}
+
+.about-process-panel.is-active .about-process-columns > div:nth-child(2){
+
+    animation-delay:.12s;
+
+}
+
+/* ==========================================
+   Growth Guide
+========================================== */
+
+.about-partner-grid{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+
+    margin-top:56px;
+
+}
+
+.about-partner-card{
+
+    position:relative;
+    display:grid;
+    gap:12px;
+    align-content:start;
+
+    padding:clamp(26px,3.4vw,40px);
+
+    border:1px solid var(--color-border);
+    border-radius:28px;
+    background:rgba(255,255,255,.03);
+
+    overflow:hidden;
+
+}
+
+/* Soft glow that follows the mouse (JS sets --spotlight-x and --spotlight-y) */
+.about-partner-card::before{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:radial-gradient(320px circle at var(--spotlight-x,50%) var(--spotlight-y,0%),rgba(139,92,246,.26),transparent 65%);
+    opacity:0;
+
+    transition:opacity .4s;
+
+    pointer-events:none;
+
+}
+
+.about-partner-card:hover::before{
+
+    opacity:1;
+
+}
+
+.about-partner-card > *{
+
+    position:relative;
+
+}
+
+.about-partner-number{
+
+    color:rgba(185,160,255,.35);
+    font:800 2.4rem/1 Syne,sans-serif;
+
+    transition:color .4s;
+
+}
+
+.about-partner-card:hover .about-partner-number{
+
+    color:var(--color-lime);
+
+}
+
+.about-partner-card p{
+
+    color:var(--color-text-muted);
+
+}
+
+.about-partner-card-callout{
+
+    border-color:transparent;
+    border-radius:28px 28px 28px 6px;
+    background:linear-gradient(135deg,#3a1c8a,#1a1030);
+
+}
+
+.about-partner-card-callout p{
+
+    color:#d6cdf2;
+
+}
+
+.about-partner-card-callout .about-partner-number{
+
+    color:rgba(255,255,255,.4);
+
+}
+
+/* ==========================================
+   Principles
+========================================== */
+
+.about-principles-list{
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0 clamp(24px,5vw,72px);
+
+    margin:56px 0 0;
+    padding:0;
+
+    list-style:none;
+
+}
+
+.about-principle{
+
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:20px;
+
+    padding:28px 0;
+
+    border-top:1px solid var(--color-border);
+
+}
+
+.about-principle-tick{
+
+    width:40px;
+    height:40px;
+    padding:9px;
+
+    border:1px solid var(--color-border);
+    border-radius:50%;
+    fill:none;
+    stroke:var(--color-lime);
+    stroke-width:2.2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+
+}
+
+.about-principle-tick path{
+
+    stroke-dasharray:1;
+    stroke-dashoffset:0;
+
+    transition:stroke-dashoffset .8s var(--ease-smooth) calc(.3s + var(--about-order,0) * .1s);
+
+}
+
+/* The tick draws itself when the item appears */
+.about-principle.is-waiting:not(.is-visible) .about-principle-tick path{
+
+    stroke-dashoffset:1;
+
+}
+
+.about-principle p{
+
+    color:var(--color-text-muted);
+
+}
+
+/* ==========================================
+   After Launch
+========================================== */
+
+.about-care-layout{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));
+    gap:clamp(32px,6vw,80px);
+    align-items:center;
+
+}
+
+.about-care-button{
+
+    margin-top:28px;
+
+}
+
+.about-care-list{
+
+    display:grid;
+
+    margin:0;
+    padding:0;
+
+    list-style:none;
+    counter-reset:care;
+
+}
+
+.about-care-item{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    padding:20px 0;
+
+    border-top:1px solid var(--color-border);
+    counter-increment:care;
+
+    font:700 clamp(1.1rem,1.8vw,1.35rem) Syne,sans-serif;
+
+    transition:
+        transform .4s var(--ease-smooth),
+        color .3s;
+
+}
+
+.about-care-item:last-child{
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.about-care-item::before{
+
+    content:counter(care,decimal-leading-zero);
+
+    color:var(--color-violet);
+    font-size:.95rem;
+
+}
+
+.about-care-item:hover{
+
+    transform:translateX(8px);
+
+    color:var(--color-lime);
+
+}
+
+/* ==========================================
+   Toolbox
+========================================== */
+
+.about-toolbox-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+    gap:20px;
+
+    margin-top:56px;
+
+}
+
+.about-toolbox-group{
+
+    padding:clamp(22px,3vw,30px);
+
+    border:1px solid var(--color-border);
+    border-radius:24px;
+    background:rgba(255,255,255,.03);
+
+}
+
+.about-toolbox-group h3{
+
+    margin-bottom:16px;
+
+}
+
+.about-toolbox-chips{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+
+    margin:0;
+    padding:0;
+
+    list-style:none;
+
+}
+
+.about-toolbox-chips li{
+
+    padding:8px 14px;
+
+    border:1px solid rgba(185,160,255,.3);
+    border-radius:99px;
+
+    font-size:.9rem;
+
+    transition:
+        transform .4s var(--ease-smooth),
+        border-color .3s,
+        background .3s,
+        opacity .6s var(--ease-smooth) calc(var(--about-order,0) * .07s);
+
+}
+
+.about-toolbox-chips li:hover{
+
+    transform:translateY(-3px);
+
+    border-color:var(--color-violet);
+    background:rgba(139,92,246,.14);
+
+}
+
+/* The chips pop in one after another when the group appears */
+.about-toolbox-group.is-waiting:not(.is-visible) li{
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+}
+
+/* ==========================================
+   Certificates
+========================================== */
+
+.about-certificate-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+    gap:20px;
+
+    margin-top:56px;
+
+}
+
+.about-certificate{
+
+    display:grid;
+    gap:12px;
+    align-content:start;
+
+    padding:clamp(20px,2.6vw,28px);
+
+    border:1px solid var(--color-border);
+    border-radius:24px;
+    background:rgba(255,255,255,.03);
+
+}
+
+.about-certificate-thumb{
+
+    position:relative;
+
+    aspect-ratio:16 / 10;
+    margin-bottom:6px;
+
+    border-radius:12px;
+    background:linear-gradient(135deg,#2a1a52,#140D24);
+
+    overflow:hidden;
+
+}
+
+/* Little page icon, visible only if the certificate picture is missing */
+.about-certificate-thumb::before{
+
+    content:"";
+
+    position:absolute;
+    left:50%;
+    top:50%;
+
+    width:34px;
+    height:44px;
+    margin:-22px 0 0 -17px;
+
+    border:2px solid rgba(185,160,255,.5);
+    border-radius:6px;
+
+}
+
+.about-certificate-thumb img{
+
+    position:absolute;
+    inset:0;
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    transition:transform .8s var(--ease-smooth);
+
+}
+
+.about-certificate:hover .about-certificate-thumb img{
+
+    transform:scale(1.05);
+
+}
+
+.about-certificate-issuer{
+
+    color:var(--color-gold);
+    font-size:.85rem;
+    font-weight:600;
+
+}
+
+.about-certificate-link{
+
+    margin-top:6px;
+
+    color:var(--color-lime);
+    font-weight:600;
+
+}
+
+/* ==========================================
+   Off The Clock
+========================================== */
+
+.about-interests{
+
+    padding-inline:0;
+
+}
+
+/* The section itself has no side padding, so the marquee can run edge to edge. The text gets its page margin here. */
+.about-interests .container{
+
+    width:calc(100% - var(--page-padding) * 2);
+
+}
+
+.about-marquee{
+
+    margin-top:clamp(40px,6vw,72px);
+    padding:clamp(24px,4vw,44px) 0;
+
+    border-block:1px solid var(--color-border);
+
+    overflow:hidden;
+
+    white-space:nowrap;
+
+}
+
+.about-marquee-track{
+
+    display:inline-block;
+
+    animation:about-marquee-scroll 36s linear infinite;
+
+}
+
+.about-marquee:hover .about-marquee-track{
+
+    animation-play-state:paused;
+
+}
+
+.about-marquee-item{
+
+    display:inline-block;
+
+    margin:0 clamp(20px,3vw,40px);
+
+    color:transparent;
+    font:800 clamp(2.6rem,8vw,6.5rem)/1 Syne,sans-serif;
+    letter-spacing:-.03em;
+    -webkit-text-stroke:1.5px rgba(242,239,250,.4);
+
+}
+
+.about-marquee-item-filled{
+
+    color:var(--color-violet);
+    -webkit-text-stroke:0;
+
+}
+
+@keyframes about-marquee-scroll{
+
+    to{
+
+        transform:translateX(-50%);
+
+    }
+
+}
+
+/* ==========================================
+   Closing Call To Action
+========================================== */
+
+.about-cta-panel{
+
+    position:relative;
+
+    padding:clamp(40px,7vw,96px);
+
+    border:1px solid rgba(242,193,78,.25);
+    border-radius:40px 8px 40px 8px;
+    background:
+        radial-gradient(120% 140% at 0% 0%,rgba(242,193,78,.12),transparent 55%),
+        radial-gradient(100% 120% at 100% 100%,rgba(139,92,246,.22),transparent 60%),
+        rgba(255,255,255,.02);
+
+    overflow:hidden;
+
+    text-align:center;
+
+}
+
+.about-cta-panel h2{
+
+    margin-inline:auto;
+
+}
+
+/* The heading is centred here, so its underline fades out on both sides */
+.about-cta-panel .reveal-heading::after{
+
+    background:linear-gradient(90deg,transparent,var(--color-violet),transparent);
+
+}
+
+.about-cta-text{
+
+    max-width:48ch;
+    margin:20px auto 0;
+
+    color:var(--color-text-muted);
+    font-size:1.1rem;
+
+}
+
+.about-cta-buttons{
+
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+
+    margin-top:32px;
+
+}
+
+.about-cta-signature{
+
+    margin-top:36px;
+
+    color:var(--color-text-muted);
+    font-size:.95rem;
+
+}
+
+.about-cta-signature strong{
+
+    display:block;
+
+    color:var(--color-text);
+    font:700 1.1rem Syne,sans-serif;
+
+}
+
+/* ==========================================
+   Section Dots
+========================================== */
+
+.about-dots{
+
+    position:fixed;
+    top:50%;
+    right:22px;
+    z-index:40;
+    display:none;
+    gap:14px;
+
+    transform:translateY(-50%);
+
+}
+
+.about-dot{
+
+    position:relative;
+    display:block;
+
+    width:10px;
+    height:10px;
+
+    border:1.5px solid var(--color-text-muted);
+    border-radius:50%;
+
+    transition:
+        background .3s,
+        border-color .3s,
+        transform .3s var(--ease-smooth);
+
+}
+
+/* The name of the section appears when you point at a dot */
+.about-dot::after{
+
+    content:attr(data-label);
+
+    position:absolute;
+    right:22px;
+    top:50%;
+
+    padding:4px 10px;
+
+    border:1px solid var(--color-border);
+    border-radius:8px;
+    background:rgba(20,13,36,.9);
+
+    color:var(--color-text);
+    font-size:.78rem;
+    white-space:nowrap;
+
+    opacity:0;
+
+    transform:translate(6px,-50%);
+
+    pointer-events:none;
+
+    transition:
+        opacity .3s,
+        transform .3s var(--ease-smooth);
+
+}
+
+.about-dot:hover::after,
+.about-dot:focus-visible::after{
+
+    opacity:1;
+
+    transform:translate(0,-50%);
+
+}
+
+.about-dot.is-active{
+
+    border-color:var(--color-lime);
+    background:var(--color-lime);
+
+    transform:scale(1.3);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (min-width: 901px){
+
+    .about-timeline::before,
+    .about-timeline::after{
+
+        left:50%;
+
+        margin-left:-1px;
+
+    }
+
+    .about-timeline-item{
+
+        width:50%;
+        padding-right:56px;
+        padding-left:0;
+
+    }
+
+    .about-timeline-item:nth-child(even){
+
+        margin-left:50%;
+        padding-right:0;
+        padding-left:56px;
+
+    }
+
+    .about-timeline-marker{
+
+        left:auto;
+        right:-10px;
+
+    }
+
+    .about-timeline-item:nth-child(even) .about-timeline-marker{
+
+        left:-10px;
+        right:auto;
+
+    }
+
+}
+
+@media (min-width: 1280px){
+
+    .about-dots{
+
+        display:grid;
+
+    }
+
+}
+
+@media (max-width: 900px){
+
+    .about-hero{
+
+        grid-template-columns:1fr;
+
+        min-height:auto;
+
+        gap:36px;
+
+        padding-top:110px;
+
+    }
+
+    .about-hero-visual{
+
+        order:-1;
+
+        width:min(78%,340px);
+
+    }
+
+    .about-process-layout{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .about-process-tabs{
+
+        display:flex;
+
+        overflow-x:auto;
+
+        gap:8px;
+
+        padding-bottom:8px;
+
+        scroll-snap-type:x mandatory;
+
+    }
+
+    .about-process-tabs::before,
+    .about-process-tabs::after{
+
+        display:none;
+
+    }
+
+    .about-process-tab{
+
+        flex:none;
+
+        padding:12px 18px;
+
+        border:1px solid var(--color-border);
+        border-radius:99px;
+        scroll-snap-align:start;
+
+    }
+
+    .about-principles-list{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media (max-width: 700px){
+
+    .about-partner-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .about-stats-grid{
+
+        gap:10px;
+
+    }
+
+    .about-stat-label{
+
+        font-size:.8rem;
+
+    }
+
+}
