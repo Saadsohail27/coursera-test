@@ -19,6 +19,8 @@ const Talk = {
 
         steps: selectAll(".talk-step"),
 
+        stepsArea: select(".talk-steps"),
+
         segments: selectAll(".talk-progress-segment"),
 
         stepCurrent: select(".talk-step-current"),
@@ -95,6 +97,8 @@ const Talk = {
     init(){
 
         this.initWizard();
+
+        this.initDeepLink();
 
         this.initFaq();
 
@@ -174,6 +178,8 @@ const Talk = {
         form.addEventListener("submit", event => this.handleSubmit(event));
 
         this.showStep(0, false);
+
+        this.watchStepSizes();
 
     },
 
@@ -257,6 +263,8 @@ const Talk = {
 
         if(target === last) this.updateRecap();
 
+        this.fitHeightToStep();
+
         if(!moveFocus) return;
 
         const firstField = select("input, textarea, .talk-option", steps[target]);
@@ -276,6 +284,32 @@ const Talk = {
         const { Project, Timeline } = this.state.choices;
 
         recap.textContent = [Project, Timeline].filter(Boolean).join(", ");
+
+    },
+
+    /* The steps area is set to the height of the step that is showing,
+       so the card fits each step and the buttons sit right under the content */
+
+    fitHeightToStep(){
+
+        const { stepsArea, steps } = this.elements;
+
+        stepsArea.style.height = steps[this.state.step].offsetHeight + "px";
+
+    },
+
+    /* If a step changes size (text wrapping, fonts loading, a rotated phone),
+       the card follows it */
+
+    watchStepSizes(){
+
+        const { steps } = this.elements;
+
+        if(!("ResizeObserver" in window)) return;
+
+        const observer = new ResizeObserver(() => this.fitHeightToStep());
+
+        steps.forEach(step => observer.observe(step));
 
     },
 
@@ -407,6 +441,51 @@ const Talk = {
         }
 
         setTimeout(() => pieces.forEach(piece => piece.remove()), 2600);
+
+    },
+
+
+    /* ==========================================
+       Deep Link From The Services Page
+       contact.html?project=online-store opens the form
+       with that project type already chosen, on step 2.
+       The "Start this project" links on the services
+       page use it. Any other value is simply ignored.
+    ========================================== */
+
+    initDeepLink(){
+
+        const { form } = this.elements;
+
+        if(!form) return;
+
+        const projectTypes = {
+
+            "business-website": "A business website",
+
+            "portfolio": "A portfolio",
+
+            "online-store": "An online store",
+
+            "redesign": "A redesign"
+
+        };
+
+        const label = projectTypes[new URLSearchParams(window.location.search).get("project")];
+
+        if(!label) return;
+
+        const option = selectAll(".talk-option").find(item => item.textContent.trim() === label);
+
+        if(!option) return;
+
+        option.click();
+
+        this.goNext();
+
+        /* Bring the form into view once the page has started to appear */
+
+        setTimeout(() => form.scrollIntoView({ behavior: this.prefersReducedMotion() ? "auto" : "smooth", block: "start" }), 500);
 
     },
 
@@ -579,6 +658,16 @@ const Talk = {
         const { revealItems } = this.elements;
 
         if(!revealItems.length) return;
+
+        /* Reduced motion: show everything straight away instead of waiting for the scroll */
+
+        if(this.prefersReducedMotion()){
+
+            revealItems.forEach(item => item.classList.add("is-visible"));
+
+            return;
+
+        }
 
         const observer = new IntersectionObserver(entries => {
 
